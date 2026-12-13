@@ -1,8 +1,44 @@
+import { useState } from 'react'
+import Footer from './components/Footer'
+import Header from './components/Header'
+import { useAuth } from './lib/useAuth'
+import Home from './pages/Home'
+import Login from './pages/Login'
+import SignUp from './pages/SignUp'
+
 function App() {
+  const { session, profile, loading } = useAuth()
+  const [authPage, setAuthPage] = useState('login') // 'login' or 'signup'
+
+  let content
+  if (loading) {
+    content = (
+      <main className="flex flex-1 items-center justify-center">
+        <p className="text-slate-500">Loading…</p>
+      </main>
+    )
+  } else if (!session) {
+    // Logged out: only the login and sign-up pages are reachable.
+    content =
+      authPage === 'signup' ? (
+        <SignUp onGoToLogin={() => setAuthPage('login')} />
+      ) : (
+        <Login onGoToSignUp={() => setAuthPage('signup')} />
+      )
+  } else {
+    content = (
+      <>
+        <Header profile={profile} email={session.user.email} />
+        <Home profile={profile} email={session.user.email} />
+      </>
+    )
+  }
+
   return (
-    <main className="min-h-screen flex items-center justify-center bg-slate-50">
-      <h1 className="text-3xl font-bold text-slate-800">AI Use-Case Tracker</h1>
-    </main>
+    <div className="flex min-h-screen flex-col bg-slate-50">
+      {content}
+      <Footer />
+    </div>
   )
 }
 
