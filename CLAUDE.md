@@ -262,7 +262,7 @@ Whatever is chosen must be verified by trying the forbidden action **directly vi
 ## 15. Progress
 
 - [x] CLAUDE.md created
-- [ ] Project setup (Vite + React + Tailwind, Supabase client, `.env.example`, `_redirects`)
+- [x] Project setup (Vite + React + Tailwind, Supabase client, `.env.example`, `_redirects`)
 - [ ] Database schema, triggers and RLS (migrations)
 - [ ] Custom skill
 - [ ] feature/auth
