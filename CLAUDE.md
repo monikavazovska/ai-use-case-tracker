@@ -13,7 +13,7 @@ A web app for the **AI Implementers Academy** where:
 - **Managers** review all use cases, set their status and leave a comment.
 - The app **reports weekly hours saved**, broken down by AI tool and by department.
 
-Current phase: **project setup only. No application features are implemented yet.**
+Current phase: **database schema and authentication are done; next: use case features.**
 
 ---
 
@@ -263,12 +263,12 @@ Whatever is chosen must be verified by trying the forbidden action **directly vi
 
 - [x] CLAUDE.md created
 - [x] Project setup (Vite + React + Tailwind, Supabase client, `.env.example`, `_redirects`)
-- [ ] Database schema, triggers and RLS (migrations)
+- [x] Database schema, triggers and RLS (migrations)
 - [ ] Custom skill
-- [ ] feature/auth
+- [x] feature/auth
 - [ ] feature/use-case-form
 - [ ] feature/manager-review
 - [ ] feature/dashboard
 - [ ] Seed data (10+ use cases, 3+ departments)
-- [ ] Footer with GitHub link
+- [x] Footer with GitHub link
 - [ ] Netlify deployment from `main`

@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Security tests for the AI Use-Case Tracker database.
--- Run in the Supabase SQL Editor AFTER the three migrations.
+-- Run in the Supabase SQL Editor AFTER the four migrations.
 --
 -- It creates 3 temporary test users, pretends to be each of them
 -- (the same way the app/API does), tries allowed and forbidden actions,
