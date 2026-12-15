@@ -1,7 +1,14 @@
 import { useState } from 'react'
 import { supabase } from '../lib/supabaseClient'
 
-export default function Header({ profile, email }) {
+const TABS = [
+  { id: 'mine', label: 'My use cases' },
+  { id: 'review', label: 'Review' },
+]
+
+// isManager only decides which tabs are SHOWN. What a user may actually
+// read or change is enforced by RLS and triggers in the database.
+export default function Header({ profile, email, isManager, view, onChangeView }) {
   const [loggingOut, setLoggingOut] = useState(false)
 
   async function handleLogout() {
@@ -17,7 +24,26 @@ export default function Header({ profile, email }) {
   return (
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-        <span className="text-lg font-bold text-slate-800">AI Use-Case Tracker</span>
+        <div className="flex items-center gap-6">
+          <span className="text-lg font-bold text-slate-800">AI Use-Case Tracker</span>
+          {isManager && (
+            <nav className="flex gap-1">
+              {TABS.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => onChangeView(tab.id)}
+                  aria-current={view === tab.id ? 'page' : undefined}
+                  className={`rounded-md px-3 py-1.5 text-sm font-medium ${
+                    view === tab.id ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-100'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </nav>
+          )}
+        </div>
 
         <div className="flex items-center gap-4">
           <div className="text-right text-sm">

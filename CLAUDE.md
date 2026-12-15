@@ -267,7 +267,7 @@ Whatever is chosen must be verified by trying the forbidden action **directly vi
 - [x] Database schema, triggers and RLS (migrations)
 - [ ] Custom skill
 - [x] feature/auth
-- [ ] feature/use-case-form
+- [x] feature/use-case-form
 - [ ] feature/manager-review
 - [ ] feature/dashboard
 - [ ] Seed data (10+ use cases, 3+ departments)

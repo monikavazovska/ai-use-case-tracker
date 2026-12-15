@@ -3,12 +3,16 @@ import Footer from './components/Footer'
 import Header from './components/Header'
 import { useAuth } from './lib/useAuth'
 import Login from './pages/Login'
+import ManagerReview from './pages/ManagerReview'
 import MyUseCases from './pages/MyUseCases'
 import SignUp from './pages/SignUp'
 
 function App() {
   const { session, profile, loading } = useAuth()
   const [authPage, setAuthPage] = useState('login') // 'login' or 'signup'
+  const [view, setView] = useState('mine') // 'mine' or 'review' (managers only)
+
+  const isManager = profile?.role === 'manager'
 
   let content
   if (loading) {
@@ -28,8 +32,14 @@ function App() {
   } else {
     content = (
       <>
-        <Header profile={profile} email={session.user.email} />
-        <MyUseCases userId={session.user.id} />
+        <Header
+          profile={profile}
+          email={session.user.email}
+          isManager={isManager}
+          view={view}
+          onChangeView={setView}
+        />
+        {isManager && view === 'review' ? <ManagerReview /> : <MyUseCases userId={session.user.id} />}
       </>
     )
   }
