@@ -1,9 +1,4 @@
-const STATUS_STYLES = {
-  Idea: 'bg-slate-100 text-slate-700',
-  Testing: 'bg-amber-100 text-amber-800',
-  'In use': 'bg-green-100 text-green-800',
-  Rejected: 'bg-red-100 text-red-800',
-}
+import StatusBadge from './StatusBadge'
 
 // One use case in the list. status and manager_comment are shown read-only:
 // only a manager can change them.
@@ -12,11 +7,7 @@ export default function UseCaseCard({ useCase, onEdit, onDelete, busy }) {
     <article className="rounded-lg bg-white p-5 shadow">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h3 className="text-lg font-semibold text-slate-800">{useCase.title}</h3>
-        <span
-          className={`rounded-full px-2.5 py-0.5 text-sm font-medium ${STATUS_STYLES[useCase.status] ?? STATUS_STYLES.Idea}`}
-        >
-          {useCase.status}
-        </span>
+        <StatusBadge status={useCase.status} />
       </div>
 
       <p className="mt-2 whitespace-pre-line text-slate-700">{useCase.problem}</p>
