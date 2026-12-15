@@ -268,7 +268,7 @@ Whatever is chosen must be verified by trying the forbidden action **directly vi
 - [ ] Custom skill
 - [x] feature/auth
 - [x] feature/use-case-form
-- [ ] feature/manager-review
+- [x] feature/manager-review
 - [ ] feature/dashboard
 - [ ] Seed data (10+ use cases, 3+ departments)
 - [x] Footer with GitHub link

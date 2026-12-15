@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabaseClient'
 const TABS = [
   { id: 'mine', label: 'My use cases' },
   { id: 'review', label: 'Review' },
+  { id: 'dashboard', label: 'Dashboard' },
 ]
 
 // isManager only decides which tabs are SHOWN. What a user may actually
