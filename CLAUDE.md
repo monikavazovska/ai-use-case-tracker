@@ -239,6 +239,7 @@ Whatever is chosen must be verified by trying the forbidden action **directly vi
 
 - Create at least one skill at `.claude/skills/<skill-name>/SKILL.md` and use it at least once during the project.
 - Good candidates: a skill for writing a new Supabase migration with RLS, or a skill for a security check of RLS policies before merging.
+- **Done:** `.claude/skills/rls-security-check/SKILL.md` — read-only security check (RLS, policies, grants, triggers, frontend, secrets) against section 7, with a PASS / FAIL / WARN report. Run it before every merge with `/rls-security-check` (start Claude Code in the project folder so the skill is found).
 
 ---
 
@@ -267,7 +268,7 @@ Whatever is chosen must be verified by trying the forbidden action **directly vi
 - [x] CLAUDE.md created
 - [x] Project setup (Vite + React + Tailwind, Supabase client, `.env.example`, `_redirects`)
 - [x] Database schema, triggers and RLS (migrations)
-- [ ] Custom skill
+- [x] Custom skill (`rls-security-check`)
 - [x] feature/auth
 - [x] feature/use-case-form
 - [x] feature/manager-review
