@@ -2,8 +2,8 @@ import { useState } from 'react'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import { useAuth } from './lib/useAuth'
-import Home from './pages/Home'
 import Login from './pages/Login'
+import MyUseCases from './pages/MyUseCases'
 import SignUp from './pages/SignUp'
 
 function App() {
@@ -29,7 +29,7 @@ function App() {
     content = (
       <>
         <Header profile={profile} email={session.user.email} />
-        <Home profile={profile} email={session.user.email} />
+        <MyUseCases userId={session.user.id} />
       </>
     )
   }
