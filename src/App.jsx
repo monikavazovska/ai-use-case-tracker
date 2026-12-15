@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import { useAuth } from './lib/useAuth'
+import Dashboard from './pages/Dashboard'
 import Login from './pages/Login'
 import ManagerReview from './pages/ManagerReview'
 import MyUseCases from './pages/MyUseCases'
@@ -10,7 +11,7 @@ import SignUp from './pages/SignUp'
 function App() {
   const { session, profile, loading } = useAuth()
   const [authPage, setAuthPage] = useState('login') // 'login' or 'signup'
-  const [view, setView] = useState('mine') // 'mine' or 'review' (managers only)
+  const [view, setView] = useState('mine') // 'mine', or for managers also 'review' / 'dashboard'
 
   const isManager = profile?.role === 'manager'
 
@@ -39,7 +40,13 @@ function App() {
           view={view}
           onChangeView={setView}
         />
-        {isManager && view === 'review' ? <ManagerReview /> : <MyUseCases userId={session.user.id} />}
+        {isManager && view === 'review' ? (
+          <ManagerReview />
+        ) : isManager && view === 'dashboard' ? (
+          <Dashboard />
+        ) : (
+          <MyUseCases userId={session.user.id} />
+        )}
       </>
     )
   }
