@@ -231,7 +231,9 @@ Whatever is chosen must be verified by trying the forbidden action **directly vi
   ```
   (This makes page refreshes on routes like `/dashboard` work in a single-page app.)
 - Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in Netlify environment variables.
-- In Supabase Auth settings, add the Netlify site URL to the allowed Site URL / redirect URLs.
+- Supabase → Authentication → URL Configuration (done):
+  - Site URL: `https://ai-use-case-tracker-monika.netlify.app`
+  - Redirect URLs: `http://localhost:5173` (for local development with `npm run dev`)
 
 ## 12. Custom Claude skill
 
@@ -269,7 +271,7 @@ Whatever is chosen must be verified by trying the forbidden action **directly vi
 - [x] feature/auth
 - [x] feature/use-case-form
 - [x] feature/manager-review
-- [ ] feature/dashboard
-- [ ] Seed data (10+ use cases, 3+ departments)
+- [x] feature/dashboard
+- [x] Seed data (10+ use cases, 3+ departments)
 - [x] Footer with GitHub link
 - [x] Netlify deployment from `main` (https://ai-use-case-tracker-monika.netlify.app/)
