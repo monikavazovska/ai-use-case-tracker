@@ -223,6 +223,7 @@ Whatever is chosen must be verified by trying the forbidden action **directly vi
 
 ## 11. Netlify deployment
 
+- Live site: https://ai-use-case-tracker-monika.netlify.app/
 - Connected to the GitHub repo; deploys from `main`.
 - `public/_redirects` must contain exactly:
   ```
@@ -271,4 +272,4 @@ Whatever is chosen must be verified by trying the forbidden action **directly vi
 - [ ] feature/dashboard
 - [ ] Seed data (10+ use cases, 3+ departments)
 - [x] Footer with GitHub link
-- [ ] Netlify deployment from `main`
+- [x] Netlify deployment from `main` (https://ai-use-case-tracker-monika.netlify.app/)
